@@ -1406,6 +1406,7 @@ dialog::backdrop { background: rgba(20, 21, 26, .64); -webkit-backdrop-filter: n
 .roue-fond { fill: #151413; }
 .roue a { outline: none; -webkit-tap-highlight-color: transparent; }
 .roue-part { fill: rgba(255, 255, 255, 0); stroke: #fff; stroke-width: 2.4; cursor: pointer; transition: fill .2s ease, stroke .2s ease; }
+.roue-centre { stroke: transparent; }
 .roue a:active .roue-part { fill: rgba(247, 197, 30, .16); }
 .roue a:focus-visible .roue-part { stroke: var(--jaune); stroke-width: 4.5; }
 .roue-plats { position: absolute; inset: 0; pointer-events: none; }
@@ -1415,10 +1416,8 @@ dialog::backdrop { background: rgba(20, 21, 26, .64); -webkit-backdrop-filter: n
 }
 .roue-plat b {
   position: absolute; left: var(--lx, var(--x)); top: var(--ly); transform: translate(-50%, -50%); white-space: nowrap;
-  font-family: var(--f-titre); font-weight: 400; font-size: 21px; font-size: 5.25cqw; line-height: 1; letter-spacing: .04em; color: var(--blanc);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, .9), 0 0 8px rgba(0, 0, 0, .6);
+  font-family: var(--f-titre); font-weight: 400; font-size: 16px; font-size: 4.5cqw; line-height: 1; letter-spacing: .04em; color: var(--blanc);
 }
-.roue-plat-centre b { background: var(--rouge); border-radius: 6px; padding: .16em .5em .1em; font-size: 4.3cqw; box-shadow: 0 6px 12px -6px rgba(0, 0, 0, .7); }
 .roue-aussi { margin: 6px 0 0; font-size: .9rem; color: var(--gris); }
 .roue-aussi a { display: inline-block; padding: 10px 4px; color: var(--rouge); font-weight: 700; text-underline-offset: 3px; }
 @media (hover: hover) {
@@ -1431,8 +1430,10 @@ dialog::backdrop { background: rgba(20, 21, 26, .64); -webkit-backdrop-filter: n
   .roue:has([data-aller-rayon="paninis"]:hover) [data-part="paninis"] img,
   .roue:has([data-aller-rayon="sandwichs"]:hover) [data-part="sandwichs"] img,
   .roue:has([data-aller-rayon="tex-mex"]:hover) [data-part="tex-mex"] img,
-  .roue:has([data-aller-rayon="burgers"]:hover) [data-part="burgers"] img { transform: translate(-50%, -50%) scale(1.07); }
+  .roue:has([data-aller-rayon="burgers"]:hover) [data-part="burgers"] img { transform: translate(-50%, -50%) scale(1.04); }
 }
+/* Petits téléphones : la roue prend presque toute la largeur */
+@media (max-width: 419px) { .roue { width: calc(100% + 16px); margin-inline: -8px; } }
 @media (prefers-reduced-motion: reduce) { .roue-plat img, .roue-part { transition: none; } }
 @media (min-width: 900px) {
   .roue-section { padding-block: 64px 24px; }
