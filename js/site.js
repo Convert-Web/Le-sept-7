@@ -224,6 +224,7 @@
   let filtre = 'tout', limite = PAR_PAGE, recherche = '';
 
   function rendreRayons() {
+    if (!$('[data-rayons]')) return; /* la roue des plats tient lieu de rangée de rayons */
     $('[data-rayons]').innerHTML = T.categories.map(c =>
       `<button class="rayon" type="button" role="tab" data-rayon="${c.id}" aria-selected="false">${detour(c.photo, { alt: '', sizes: '(min-width: 768px) 74px, 60px' })}<span>${c.nom}</span></button>`).join('');
     $$('[data-defiler]').forEach(b => b.addEventListener('click', () => {
@@ -1174,8 +1175,9 @@
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href]');
     if (!a) return;
-    if (a.href.startsWith('tel:')) suivre('appel');
-    else if (a.href.includes('google.com/maps')) suivre(a.dataset.suivi || 'itineraire');
+    const lien = typeof a.href === 'string' ? a.href : a.getAttribute('href') || ''; /* les liens de la roue sont en SVG */
+    if (lien.startsWith('tel:')) suivre('appel');
+    else if (lien.includes('google.com/maps')) suivre(a.dataset.suivi || 'itineraire');
   });
   majNavBasse();
   surDefilement();

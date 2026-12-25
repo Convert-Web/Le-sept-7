@@ -1389,3 +1389,56 @@ dialog::backdrop { background: rgba(20, 21, 26, .64); -webkit-backdrop-filter: n
 .offre-jaune .offre-rond img { width: 80%; }
 /* Prix des options (gratiné…) : rouge plein, lisible sur fond blanc */
 .pastilles-choix .option small.prix { opacity: 1; }
+
+/* =====================================================================
+   La roue des plats, comme sur la carte du restaurant : fond noir,
+   8 parts tracées en blanc, le burger au centre. On touche une part,
+   la carte s'ouvre sur ce rayon.
+   ===================================================================== */
+.roue-section { padding-block: 30px 6px; }
+.roue-grille { display: grid; justify-items: center; text-align: center; gap: 4px; }
+.roue-texte { display: grid; gap: 6px; justify-items: center; }
+.roue-titre { font-size: 2.7rem; line-height: .95; -webkit-mask-image: url('../img/usure.webp'); mask-image: url('../img/usure.webp'); -webkit-mask-size: 200px; mask-size: 200px; padding-top: .12em; }
+.roue-titre .script { display: block; margin: 0 0 .06em; font-size: .56em; }
+.roue-section .script-note { margin: 0; }
+.roue { position: relative; width: min(100%, 400px); aspect-ratio: 1; margin: 16px auto 4px; container-type: inline-size; }
+.roue svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 22px 26px rgba(0, 0, 0, .28)); }
+.roue-fond { fill: #151413; }
+.roue a { outline: none; -webkit-tap-highlight-color: transparent; }
+.roue-part { fill: rgba(255, 255, 255, 0); stroke: #fff; stroke-width: 2.4; cursor: pointer; transition: fill .2s ease, stroke .2s ease; }
+.roue a:active .roue-part { fill: rgba(247, 197, 30, .16); }
+.roue a:focus-visible .roue-part { stroke: var(--jaune); stroke-width: 4.5; }
+.roue-plats { position: absolute; inset: 0; pointer-events: none; }
+.roue-plat img {
+  position: absolute; left: var(--x); top: var(--y); width: var(--w); height: auto; transform: translate(-50%, -50%);
+  filter: drop-shadow(0 6px 7px rgba(0, 0, 0, .55)); transition: transform .3s cubic-bezier(.22, 1, .36, 1);
+}
+.roue-plat b {
+  position: absolute; left: var(--lx, var(--x)); top: var(--ly); transform: translate(-50%, -50%); white-space: nowrap;
+  font-family: var(--f-titre); font-weight: 400; font-size: 21px; font-size: 5.25cqw; line-height: 1; letter-spacing: .04em; color: var(--blanc);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .9), 0 0 8px rgba(0, 0, 0, .6);
+}
+.roue-plat-centre b { background: var(--rouge); border-radius: 6px; padding: .16em .5em .1em; font-size: 4.3cqw; box-shadow: 0 6px 12px -6px rgba(0, 0, 0, .7); }
+.roue-aussi { margin: 6px 0 0; font-size: .9rem; color: var(--gris); }
+.roue-aussi a { display: inline-block; padding: 10px 4px; color: var(--rouge); font-weight: 700; text-underline-offset: 3px; }
+@media (hover: hover) {
+  .roue a:hover .roue-part { fill: rgba(255, 255, 255, .07); }
+  .roue:has([data-aller-rayon="chickens"]:hover) [data-part="chickens"] img,
+  .roue:has([data-aller-rayon="famille"]:hover) [data-part="famille"] img,
+  .roue:has([data-aller-rayon="tacos"]:hover) [data-part="tacos"] img,
+  .roue:has([data-aller-rayon="assiettes"]:hover) [data-part="assiettes"] img,
+  .roue:has([data-aller-rayon="riz"]:hover) [data-part="riz"] img,
+  .roue:has([data-aller-rayon="paninis"]:hover) [data-part="paninis"] img,
+  .roue:has([data-aller-rayon="sandwichs"]:hover) [data-part="sandwichs"] img,
+  .roue:has([data-aller-rayon="tex-mex"]:hover) [data-part="tex-mex"] img,
+  .roue:has([data-aller-rayon="burgers"]:hover) [data-part="burgers"] img { transform: translate(-50%, -50%) scale(1.07); }
+}
+@media (prefers-reduced-motion: reduce) { .roue-plat img, .roue-part { transition: none; } }
+@media (min-width: 900px) {
+  .roue-section { padding-block: 64px 24px; }
+  .roue-grille { grid-template-columns: minmax(0, 440px) 460px; grid-template-areas: "texte roue" "aussi roue"; justify-content: center; column-gap: 80px; text-align: left; justify-items: start; align-items: center; }
+  .roue-texte { grid-area: texte; justify-items: start; align-self: end; }
+  .roue { grid-area: roue; width: 460px; margin: 0; }
+  .roue-aussi { grid-area: aussi; align-self: start; margin-top: 10px; }
+  .roue-titre { font-size: clamp(3.4rem, 5.4vw, 4.6rem); }
+}

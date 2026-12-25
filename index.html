@@ -38,7 +38,7 @@
 <link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/poppins-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/img/plats/double-big-plus-420.webp" imagesrcset="assets/img/plats/double-big-plus-160.webp 144w, assets/img/plats/double-big-plus-420.webp 378w, assets/img/plats/double-big-plus-600.webp 540w, assets/img/plats/double-big-plus-840.webp 756w" imagesizes="(min-width: 1024px) 540px, (min-width: 768px) 45vw, 300px" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/site.css?v=20261225e">
+<link rel="stylesheet" href="assets/css/site.css?v=20261225g">
 
 <script type="application/ld+json">
 {
@@ -156,11 +156,28 @@
   </section>
 
   <!-- BARRE DES RAYONS -->
-  <section class="rayons" aria-label="Rayons de la carte">
-    <div class="wrap rayons-wrap">
-      <button class="fleche" type="button" data-defiler="-1" aria-label="Rayons précédents"><svg aria-hidden="true"><use href="#i-gauche"/></svg></button>
-      <div class="rayons-liste" data-rayons role="tablist" aria-label="Rayons"></div>
-      <button class="fleche" type="button" data-defiler="1" aria-label="Rayons suivants"><svg aria-hidden="true"><use href="#i-droite"/></svg></button>
+  <!-- LA ROUE DES PLATS (comme sur la carte du restaurant) -->
+  <section class="roue-section" aria-labelledby="titre-roue">
+    <div class="wrap roue-grille">
+      <div class="roue-texte">
+        <h2 class="titre-carte roue-titre" id="titre-roue"><span class="script">Qu’est-ce qui vous</span> fait envie&nbsp;?</h2>
+        <p class="script-note">Touchez un plat : la carte s’ouvre au bon endroit.</p>
+      </div>
+      <div class="roue">
+          <svg viewBox="0 0 400 400" role="group" aria-label="Choisir un rayon de la carte"><circle class="roue-fond" cx="200.0" cy="200.0" r="199"/><a href="#carte" data-aller-rayon="chickens" aria-label="Chickens"><path class="roue-part" d="M204.50 136.16L204.50 12.05A188 188 0 0 1 329.72 63.92L241.96 151.68A64 64 0 0 0 204.50 136.16Z"/></a><a href="#carte" data-aller-rayon="famille" aria-label="Famille"><path class="roue-part" d="M248.32 158.04L336.08 70.28A188 188 0 0 1 387.95 195.50L263.84 195.50A64 64 0 0 0 248.32 158.04Z"/></a><a href="#carte" data-aller-rayon="tacos" aria-label="Tacos"><path class="roue-part" d="M263.84 204.50L387.95 204.50A188 188 0 0 1 336.08 329.72L248.32 241.96A64 64 0 0 0 263.84 204.50Z"/></a><a href="#carte" data-aller-rayon="assiettes" aria-label="Assiettes"><path class="roue-part" d="M241.96 248.32L329.72 336.08A188 188 0 0 1 204.50 387.95L204.50 263.84A64 64 0 0 0 241.96 248.32Z"/></a><a href="#carte" data-aller-rayon="riz" aria-label="Riz thaï"><path class="roue-part" d="M195.50 263.84L195.50 387.95A188 188 0 0 1 70.28 336.08L158.04 248.32A64 64 0 0 0 195.50 263.84Z"/></a><a href="#carte" data-aller-rayon="paninis" aria-label="Paninis"><path class="roue-part" d="M151.68 241.96L63.92 329.72A188 188 0 0 1 12.05 204.50L136.16 204.50A64 64 0 0 0 151.68 241.96Z"/></a><a href="#carte" data-aller-rayon="sandwichs" aria-label="Sandwichs"><path class="roue-part" d="M136.16 195.50L12.05 195.50A188 188 0 0 1 63.92 70.28L151.68 158.04A64 64 0 0 0 136.16 195.50Z"/></a><a href="#carte" data-aller-rayon="tex-mex" aria-label="Tex-Mex"><path class="roue-part" d="M158.04 151.68L70.28 63.92A188 188 0 0 1 195.50 12.05L195.50 136.16A64 64 0 0 0 158.04 151.68Z"/></a><a href="#carte" data-aller-rayon="burgers" aria-label="Burgers"><circle class="roue-part roue-centre" cx="200.0" cy="200.0" r="55"/></a></svg>
+          <div class="roue-plats" aria-hidden="true">
+            <span class="roue-plat" data-part="chickens" style="--x:61.25%;--y:15.00%;--w:13.23%;--lx:61.25%;--ly:23.76%"><img src="assets/img/plats/wings-420.webp" srcset="assets/img/plats/wings-160.webp 160w, assets/img/plats/wings-420.webp 420w" sizes="(min-width: 900px) 120px, 22vw" alt="" width="376" height="420" loading="lazy" decoding="async"><b>Chickens</b></span>
+            <span class="roue-plat" data-part="famille" style="--x:81.25%;--y:37.50%;--w:20.04%;--lx:81.25%;--ly:44.60%"><img src="assets/img/plats/famille-420.webp" srcset="assets/img/plats/famille-160.webp 160w, assets/img/plats/famille-420.webp 420w" sizes="(min-width: 900px) 120px, 22vw" alt="" width="420" height="240" loading="lazy" decoding="async"><b>Famille</b></span>
+            <span class="roue-plat" data-part="tacos" style="--x:81.25%;--y:62.50%;--w:19.56%;--lx:81.25%;--ly:55.16%"><img src="assets/img/plats/tacos-xl-420.webp" srcset="assets/img/plats/tacos-xl-160.webp 160w, assets/img/plats/tacos-xl-420.webp 420w" sizes="(min-width: 900px) 120px, 22vw" alt="" width="420" height="256" loading="lazy" decoding="async"><b>Tacos</b></span>
+            <span class="roue-plat" data-part="assiettes" style="--x:62.50%;--y:85.00%;--w:17.64%;--lx:62.50%;--ly:78.08%"><img src="assets/img/plats/assiette-2-420.webp" srcset="assets/img/plats/assiette-2-160.webp 160w, assets/img/plats/assiette-2-420.webp 420w" sizes="(min-width: 900px) 120px, 22vw" alt="" width="420" height="264" loading="lazy" decoding="async"><b>Assiettes</b></span>
+            <span class="roue-plat" data-part="riz" style="--x:38.75%;--y:85.00%;--w:15.71%;--lx:38.75%;--ly:76.78%"><img src="assets/img/plats/riz-thai-420.webp" srcset="assets/img/plats/riz-thai-160.webp 160w, assets/img/plats/riz-thai-420.webp 420w" sizes="(min-width: 900px) 120px, 22vw" alt="" width="420" height="366" loading="lazy" decoding="async"><b>Riz thaï</b></span>
+            <span class="roue-plat" data-part="paninis" style="--x:18.75%;--y:62.50%;--w:20.60%;--lx:18.75%;--ly:55.68%"><img src="assets/img/plats/panini-poulet-420.webp" srcset="assets/img/plats/panini-poulet-160.webp 160w, assets/img/plats/panini-poulet-420.webp 420w" sizes="(min-width: 900px) 120px, 22vw" alt="" width="420" height="222" loading="lazy" decoding="async"><b>Paninis</b></span>
+            <span class="roue-plat" data-part="sandwichs" style="--x:18.75%;--y:37.50%;--w:20.80%;--lx:18.75%;--ly:44.22%"><img src="assets/img/plats/kebab-420.webp" srcset="assets/img/plats/kebab-160.webp 160w, assets/img/plats/kebab-420.webp 420w" sizes="(min-width: 900px) 120px, 22vw" alt="" width="420" height="216" loading="lazy" decoding="async"><b>Sandwichs</b></span>
+            <span class="roue-plat" data-part="tex-mex" style="--x:38.75%;--y:16.25%;--w:17.17%;--lx:38.75%;--ly:25.27%"><img src="assets/img/plats/onion-rings-420.webp" srcset="assets/img/plats/onion-rings-160.webp 160w, assets/img/plats/onion-rings-420.webp 420w" sizes="(min-width: 900px) 120px, 22vw" alt="" width="420" height="374" loading="lazy" decoding="async"><b>Tex-Mex</b></span>
+            <span class="roue-plat roue-plat-centre" data-part="burgers" style="--x:50%;--y:48.75%;--w:26.12%;--ly:63.25%"><img src="assets/img/plats/double-big-burger-420.webp" srcset="assets/img/plats/double-big-burger-160.webp 160w, assets/img/plats/double-big-burger-420.webp 420w" sizes="(min-width: 900px) 150px, 30vw" alt="" width="420" height="385" loading="lazy" decoding="async"><b>Burgers</b></span>
+          </div>
+        </div>
+      <p class="roue-aussi">Et aussi : <a href="#carte" data-aller-rayon="kids">Kids</a> · <a href="#carte" data-aller-rayon="desserts">Desserts</a> · <a href="#carte" data-aller-rayon="boissons">Boissons</a></p>
     </div>
   </section>
 
@@ -392,8 +409,8 @@
 
 <div class="toast" role="status" aria-live="polite" data-toast></div>
 
-<script src="js/donnees.js?v=20261225e"></script>
-<script src="js/site.js?v=20261225e"></script>
-<script src="js/consentement.js?v=20261225e" defer></script>
+<script src="js/donnees.js?v=20261225g"></script>
+<script src="js/site.js?v=20261225g"></script>
+<script src="js/consentement.js?v=20261225g" defer></script>
 </body>
 </html>
