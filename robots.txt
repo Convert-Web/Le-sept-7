@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+Sitemap: https://convert-web.github.io/Le-sept-7/sitemap.xml
